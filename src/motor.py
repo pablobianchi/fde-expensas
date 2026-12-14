@@ -1,36 +1,27 @@
 import json
 import time
-from enum import Enum
-from pydantic import BaseModel, Field, ValidationError
+
+from pydantic import ValidationError
+
 
 # 1. CONTRATO DE DATOS: cambiá estos campos por los de tu historia de usuario
-class Categoria(str, Enum):
-    estado_pedido = "estado_pedido"
-    cambio = "cambio"
-    devolucion = "devolucion"
-    otra = "otra"
-
-class Entrada(BaseModel):
-    consulta: str = Field(min_length=5)
-    id_pedido: str = Field(pattern=r"^A-\d{4}$")
-
-class Salida(BaseModel):
-    categoria: Categoria
-    respuesta_sugerida: str = Field(min_length=10)
-    requiere_humano: bool
-    confianza: float = Field(ge=0, le=1)
+from contratos import Entrada, Salida, Canal, Categoria
 
 # 2. PROMPT COMO PLANTILLA SEPARADA
 PROMPT = """Sos el asistente de atención al cliente de TiendaSur.
 Respondé SOLO con un JSON con los campos: categoria, respuesta_sugerida, requiere_humano y confianza.
-Consulta: {consulta}
-Pedido: {id_pedido}"""
+Consulta: {texto_pieza}
+Consorcio: {consorcio_id}"""
 
 # 3. LLAMADA AL MODELO (simulada): reemplazala por OpenAI o Anthropic
 def llamar_modelo(prompt: str) -> tuple[str, dict]:
     texto = json.dumps({
-        "categoria": "devolucion",
-        "respuesta_sugerida": "Podés devolverlo dentro de los 30 días de la compra.",
+
+        "cabecera": {"fecha": "2026-12-10", "cuit": "11111111113", "tipo": "factura_a", "numero": "0000-00000001", "importe_total": 10.7 , "proveedor": "PEPE SRL" , "periodo": "12-2026"},
+        "items": [{"cantidad": 1, "descripcion": "Producto numero 1234", "costo_unitario": 10.7}],
+        "categoria": Categoria.producto,
+        "observaciones": [],
+        "motivo": "se validó bien",
         "requiere_humano": False,
         "confianza": 0.9,
     })
@@ -58,4 +49,4 @@ def motor(entrada: Entrada) -> dict:
             "costo_usd": costo, "latencia_ms": round(latencia_ms, 1)}
 
 if __name__ == "__main__":
-    print(motor(Entrada(consulta="Quiero devolver mi pedido", id_pedido="A-1043")))
+    print(motor(Entrada(consorcio_id="CONS-0001", periodo_revision="12-2026", canal=Canal.whatsapp , texto_pieza="Factura A : 0001-00000003")))
