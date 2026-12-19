@@ -17,7 +17,7 @@ Consorcio: {consorcio_id}"""
 def llamar_modelo(prompt: str) -> tuple[str, dict]:
     texto = json.dumps({
 
-        "cabecera": {"fecha": "2026-12-10", "cuit": "11111111113", "tipo": "factura_a", "numero": "0000-00000001", "importe_total": 10.7 , "proveedor": "PEPE SRL" , "periodo": "12-2026"},
+        "cabecera": {"fecha": "10/12/2026", "cuit": "11111111113", "tipo": "factura_a", "numero": "0000-00000001", "importe_total": 10.7 , "proveedor": "PEPE SRL" , "periodo": "12-2026"},
         "items": [{"cantidad": 1, "descripcion": "Producto numero 1234", "costo_unitario": 10.7}],
         "categoria": Categoria.producto,
         "observaciones": [],

@@ -1,7 +1,7 @@
 from enum import Enum
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from decimal import Decimal
-from datetime import date
+from datetime import date, datetime
 
 
 # Pesos del dígito verificador del CUIT (módulo 11).
@@ -74,6 +74,14 @@ class Cabecera(BaseModel):
         if not cuit_es_valido(valor):
             raise ValueError("el dígito verificador del CUIT no es válido")
         return valor
+
+    # Corre ANTES de que Pydantic convierta: recibe "DD/MM/AAAA" y devuelve un date.
+    @field_validator("fecha", mode="before")
+    @classmethod
+    def leer_fecha_argentina(cls, valor):
+        if valor is None:
+            return None  # si falta, lo controla validar_completitud
+        return datetime.strptime(valor, "%d/%m/%Y").date()
 
 class Detalle(BaseModel):
     model_config = ConfigDict(extra="forbid")
