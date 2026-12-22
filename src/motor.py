@@ -3,18 +3,23 @@ import time
 
 from pydantic import ValidationError
 
+from pathlib import Path
 
-# 1. CONTRATO DE DATOS: cambiá estos campos por los de tu historia de usuario
+# CONTRATO DE DATOS
 from contratos import Entrada, Salida, Canal, Categoria
 
-# 2. PROMPT COMO PLANTILLA SEPARADA
-PROMPT = """Sos el asistente de atención al cliente de TiendaSur.
-Respondé SOLO con un JSON con los campos: categoria, respuesta_sugerida, requiere_humano y confianza.
-Consulta: {texto_pieza}
-Consorcio: {consorcio_id}"""
+# Carpeta raíz del repo: motor.py está en src/, así que subimos dos niveles.
+RAIZ = Path(__file__).resolve().parent.parent
+CARPETA_PROMPTS = RAIZ / "prompts"
+
+# Prompt de sistema: se lee una vez y se completa con el esquema de Salida.
+SISTEMA = (CARPETA_PROMPTS / "sistema_v1.txt").read_text(encoding="utf-8").format(
+    esquema_json=json.dumps(Salida.model_json_schema(), ensure_ascii=False)
+)
+
 
 # 3. LLAMADA AL MODELO (simulada): reemplazala por OpenAI o Anthropic
-def llamar_modelo(prompt: str) -> tuple[str, dict]:
+def llamar_modelo(prompt: str, mensaje: str) -> tuple[str, dict]:
     texto = json.dumps({
 
         "cabecera": {"fecha": "10/12/2026", "cuit": "11111111113", "tipo": "factura_a", "numero": "0000-00000001", "importe_total": 10.7 , "proveedor": "PEPE SRL" , "periodo": "12-2026"},
@@ -34,7 +39,8 @@ PRECIO_SALIDA = 0.0
 
 def motor(entrada: Entrada) -> dict:
     inicio = time.perf_counter()
-    texto, uso = llamar_modelo(PROMPT.format(**entrada.model_dump()))
+    mensaje = entrada.model_dump_json()
+    texto, uso = llamar_modelo(SISTEMA, mensaje)
     latencia_ms = (time.perf_counter() - inicio) * 1000
     costo = (uso["tokens_entrada"] / 1_000_000 * PRECIO_ENTRADA
              + uso["tokens_salida"] / 1_000_000 * PRECIO_SALIDA)
