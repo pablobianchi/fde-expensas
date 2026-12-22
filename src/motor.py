@@ -6,36 +6,55 @@ from pydantic import ValidationError
 from pathlib import Path
 
 # CONTRATO DE DATOS
-from contratos import Entrada, Salida, Canal, Categoria
+from contratos import Entrada, Salida, Canal
+
+# LLM
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+
+import tomllib
 
 # Carpeta raíz del repo: motor.py está en src/, así que subimos dos niveles.
 RAIZ = Path(__file__).resolve().parent.parent
 CARPETA_PROMPTS = RAIZ / "prompts"
 
+# API KEY LLM
+load_dotenv(RAIZ / ".env")          # pasa GEMINI_API_KEY al entorno
+
+with open(RAIZ / "config.toml", "rb") as archivo:
+    CONFIG = tomllib.load(archivo)
+
+DATOS_PROVEEDOR = CONFIG["proveedores"][CONFIG["proveedor"]]
+MODELO = DATOS_PROVEEDOR["modelo"]
+PRECIO_ENTRADA = DATOS_PROVEEDOR["precio_entrada"]
+PRECIO_SALIDA = DATOS_PROVEEDOR["precio_salida"]
+
 # Prompt de sistema: se lee una vez y se completa con el esquema de Salida.
-SISTEMA = (CARPETA_PROMPTS / "sistema_v1.txt").read_text(encoding="utf-8").format(
+SISTEMA = (CARPETA_PROMPTS / CONFIG["prompt_sistema"]).read_text(encoding="utf-8").format(
     esquema_json=json.dumps(Salida.model_json_schema(), ensure_ascii=False)
 )
 
 
-# 3. LLAMADA AL MODELO (simulada): reemplazala por OpenAI o Anthropic
-def llamar_modelo(prompt: str, mensaje: str) -> tuple[str, dict]:
-    texto = json.dumps({
+def llamar_modelo(sistema: str, mensaje: str) -> tuple[str, dict]:
+    cliente = genai.Client()  # toma GEMINI_API_KEY del entorno
+    respuesta = cliente.models.generate_content(
+        model=MODELO,
+        contents=mensaje,
+        config=types.GenerateContentConfig(
+            system_instruction=sistema,               # el prompt de sistema va acá
+            response_mime_type="application/json",   # pide JSON válido
+        ),
+    )
+    uso = respuesta.usage_metadata
+    tokens = {
+        "tokens_entrada": uso.prompt_token_count,
+        # si el modelo "piensa" antes de responder, esos tokens se cobran como salida
+        "tokens_salida": (uso.candidates_token_count or 0) + (uso.thoughts_token_count or 0),
+    }
+    return respuesta.text, tokens
 
-        "cabecera": {"fecha": "10/12/2026", "cuit": "11111111113", "tipo": "factura_a", "numero": "0000-00000001", "importe_total": 10.7 , "proveedor": "PEPE SRL" , "periodo": "12-2026"},
-        "items": [{"cantidad": 1, "descripcion": "Producto numero 1234", "costo_unitario": 10.7}],
-        "categoria": Categoria.producto,
-        "observaciones": [],
-        "motivo": "se validó bien",
-        "requiere_humano": False,
-        "confianza": 0.9,
-    })
-    uso = {"tokens_entrada": 120, "tokens_salida": 40}  # en la API real salen del campo usage
-    return texto, uso
 
-# 4. MEDICIÓN: completá con los precios publicados de tu modelo (USD por 1M de tokens)
-PRECIO_ENTRADA = 0.0
-PRECIO_SALIDA = 0.0
 
 def motor(entrada: Entrada) -> dict:
     inicio = time.perf_counter()
@@ -55,4 +74,11 @@ def motor(entrada: Entrada) -> dict:
             "costo_usd": costo, "latencia_ms": round(latencia_ms, 1)}
 
 if __name__ == "__main__":
-    print(motor(Entrada(consorcio_id="CONS-0001", periodo_revision="12-2026", canal=Canal.whatsapp , texto_pieza="Factura A : 0001-00000003")))
+
+    texto_pieza = """FACTURA B N° 0003-00000158
+Fecha: 05/12/2026
+Plomería Rivas SRL - CUIT 30-71234567-1
+1 x Mano de obra reparación de pérdida en cocina  $ 40.000,00
+2 x Flexible de 40 cm  $ 3.500,00
+TOTAL $ 47.000,00"""
+    print(motor(Entrada(consorcio_id="CONS-0001", periodo_revision="12-2026", canal=Canal.whatsapp , texto_pieza=texto_pieza)))
