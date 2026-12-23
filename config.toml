@@ -1,8 +1,10 @@
 proveedor = "google"
 prompt_sistema = "sistema_v1.txt"
+max_intentos = 2   # el intento original y un solo reintento (Clase 2: en el peor caso pagás dos llamadas)
 
 [proveedores.google]
 modelo = "gemini-3.5-flash-lite"
 variable_clave = "GEMINI_API_KEY"
 precio_entrada = 0.30   # USD por 1M de tokens: lo completamos con la tarifa publicada
 precio_salida = 2.50
+
