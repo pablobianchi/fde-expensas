@@ -99,9 +99,16 @@ def etapa_error_api(error: errores_api.APIError) -> str:
         return "CONFIGURACION"     # clave inválida o mal configurada: no tiene sentido reintentar
     return "API_CONEXION"          # 5xx: el servidor falló o está saturado (como el 503)
 
-def motor(entrada: Entrada) -> dict:
+def motor(datos: dict | Entrada) -> dict:
     inicio = time.perf_counter()
     tokens = {"tokens_entrada": 0, "tokens_salida": 0}
+
+    # Etapa 1: validar lo que entra, antes de gastar una llamada.
+    try:
+        entrada = Entrada.model_validate(datos)
+    except ValidationError as error:
+        return armar_resultado(False, "VALIDACION_ENTRADA", 0, tokens, inicio,
+                               errores=describir_errores(error))
 
     if not os.getenv(DATOS_PROVEEDOR["variable_clave"]):
         return armar_resultado(False, "CONFIGURACION", 0, tokens, inicio, errores=[
@@ -148,4 +155,13 @@ Plomería Rivas SRL - CUIT 30-71234567-1
 1 x Mano de obra reparación de pérdida en cocina  $ 40.000,00
 2 x Flexible de 40 cm  $ 3.500,00
 TOTAL $ 47.000,00"""
-    print(motor(Entrada(consorcio_id="CONS-0001", periodo_revision="12-2026", canal=Canal.whatsapp , texto_pieza=texto_pieza)))
+    
+    #sin validacion de entrada
+    #print(motor(Entrada(consorcio_id="CONS-0001", periodo_revision="12-2026", canal=Canal.whatsapp , texto_pieza=texto_pieza)))
+    
+    #validando entrada
+    print(motor({"consorcio_id": "CONS-0001", "periodo_revision": "12-2026",
+                 "canal": "whatsapp", "texto_pieza": texto_pieza}))
+    
+    #validando entrada + error
+    #print(motor({"consorcio_id": "CONS-7", "periodo_revision": "2026-12", "canal": "fax", "texto_pieza": ""}))
