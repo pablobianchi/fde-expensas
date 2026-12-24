@@ -339,7 +339,7 @@ wheels = [
 [[package]]
 name = "fde-expensas"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "google-genai" },
     { name = "pydantic" },
