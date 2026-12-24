@@ -48,6 +48,7 @@ class Observacion(str, Enum):
     no_corresponde_consorcio = "no_corresponde_consorcio"  # Python + LLM
     sin_respaldo = "sin_respaldo"                        # LLM
     no_es_factura = "no_es_factura"                      # LLM: la pieza no es un comprobante
+    es_ticket = "es_ticket"                              # Python: comprobante no fiscal (caja chica)
 
 class Canal(str, Enum):
     mail = "mail"

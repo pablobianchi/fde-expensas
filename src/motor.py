@@ -9,6 +9,7 @@ from pathlib import Path
 
 # CONTRATO DE DATOS
 from contratos import Entrada, Salida, Canal
+from reglas import aplicar_reglas
 
 # LLM
 from dotenv import load_dotenv
@@ -18,7 +19,7 @@ from google.genai import errors as errores_api
 
 import tomllib
 
-logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("motor")
 
 # Carpeta raíz del repo: motor.py está en src/, así que subimos dos niveles.
@@ -133,6 +134,7 @@ def motor(datos: dict | Entrada) -> dict:
 
         try:
             salida = Salida.model_validate_json(texto)
+            salida = aplicar_reglas(salida)          # reglas fijas de Python
             return armar_resultado(True, "OK", intento, tokens, inicio,
                                    salida=salida.model_dump(mode="json"))
         except ValidationError as error:

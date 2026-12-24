@@ -8,3 +8,7 @@ variable_clave = "GEMINI_API_KEY"
 precio_entrada = 0.30   # USD por 1M de tokens: lo completamos con la tarifa publicada
 precio_salida = 2.50
 
+
+[kpi]
+# KPI técnico de la PE1: tasa de detección (recall) de observaciones. Meta: al menos 95%.
+meta_deteccion = 0.95

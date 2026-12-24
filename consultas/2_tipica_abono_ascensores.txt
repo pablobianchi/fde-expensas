@@ -1,0 +1,9 @@
+FACTURA B N° 0002-00004471
+Fecha: 01/11/2026
+Ascensores del Plata S.A. - CUIT 30-71122334-3
+Período facturado: 11-2026
+
+Cant.  Detalle                                                    Precio unit.
+1      Abono mensual mantenimiento preventivo - 2 equipos         $ 185.000,00
+
+TOTAL $ 185.000,00

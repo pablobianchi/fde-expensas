@@ -23,7 +23,7 @@ Observaciones (lista; vacía si no hay nada para marcar). Solo podés usar estas
 - datos_incompletos: falta la fecha o el CUIT, o es un abono sin período. El dato que falta va en null.
 - sin_respaldo: el texto describe un pago o gasto pero no es un comprobante con datos fiscales (por ejemplo, una nota de pago a una persona sin factura).
 - no_es_factura: la pieza no es un comprobante de gasto (un reclamo, una consulta, un mensaje personal o cualquier tema ajeno).
-Nunca uses duplicado, duplicado_periodico, supera_limite ni no_corresponde_consorcio: esas las agrega el sistema.
+Nunca uses duplicado, duplicado_periodico, supera_limite ni no_corresponde_consorcio, es_ticket: esas las agrega el sistema.
 
 Si la pieza no es una factura (no_es_factura):
 - cabecera en null, items como lista vacía, categoria otra y requiere_humano en true.

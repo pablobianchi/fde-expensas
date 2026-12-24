@@ -1,0 +1,13 @@
+FACTURA B
+Punto de venta: 0001   Comp. Nro: 00000342
+Fecha de emisión: 18/11/2026
+Razón social: Gómez Martín Plomería
+CUIT: 20-28456713-8
+Condición frente al IVA: Responsable Monotributo
+Cliente: Consorcio de Propietarios - Condición frente al IVA: Exento
+
+Cant.  Descripción                                             P. unit.      Subtotal
+1      Reparación de pérdida en montante de agua, palier 3º   $ 85.000,00   $ 85.000,00
+1      Cambio de llave de paso 3/4"                            $ 22.500,00   $ 22.500,00
+
+TOTAL: $ 107.500,00
