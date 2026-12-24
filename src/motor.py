@@ -43,10 +43,14 @@ SISTEMA = (CARPETA_PROMPTS / CONFIG["prompt_sistema"]).read_text(encoding="utf-8
     esquema_json=json.dumps(Salida.model_json_schema(), ensure_ascii=False)
 )
 
+# Cliente de Gemini, creado una sola vez. Si el servidor falla (503, 429...), el SDK espera y reintenta solo.
+CLIENTE = genai.Client(http_options=types.HttpOptions(
+    retry_options=types.HttpRetryOptions(attempts=CONFIG["reintentos_red"], initial_delay=2.0)
+))
 
 def llamar_modelo(sistema: str, mensaje: str) -> tuple[str, dict]:
-    cliente = genai.Client()  # toma GEMINI_API_KEY del entorno
-    respuesta = cliente.models.generate_content(
+    
+    respuesta = CLIENTE.models.generate_content(
         model=MODELO,
         contents=mensaje,
         config=types.GenerateContentConfig(

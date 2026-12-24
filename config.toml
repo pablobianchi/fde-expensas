@@ -1,6 +1,7 @@
 proveedor = "google"
 prompt_sistema = "sistema_v1.txt"
 max_intentos = 2   # el intento original y un solo reintento (Clase 2: en el peor caso pagás dos llamadas)
+reintentos_red = 4   # intentos ante 503/429/5xx, incluido el original; el SDK espera 2s, 4s, 8s
 
 [proveedores.google]
 modelo = "gemini-3.5-flash-lite"
