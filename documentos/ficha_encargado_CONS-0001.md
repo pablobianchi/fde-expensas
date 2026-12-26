@@ -1,4 +1,9 @@
-> Documento ficticio, creado para el curso FDE. La persona, los números y los importes no son reales.
+---
+titulo: Ficha del encargado CONS-0001
+consorcio_id: CONS-0001
+roles: administracion
+aviso: Documento ficticio, creado para el curso FDE. La persona, los números y los importes no son reales.
+---
 
 # Ficha del encargado · CONS-0001
 

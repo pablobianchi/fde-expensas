@@ -1,4 +1,9 @@
-> Documento ficticio, creado para el curso FDE. No corresponde a un consorcio real.
+---
+titulo: Acta de asamblea N° 47 CONS-0001
+consorcio_id: CONS-0001
+roles: administracion, consejo
+aviso: Documento ficticio, creado para el curso FDE. No corresponde a un consorcio real.
+---
 
 # Acta de asamblea ordinaria N° 47 · CONS-0001
 

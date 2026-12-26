@@ -1,4 +1,9 @@
-> Documento ficticio, creado para el curso FDE. No corresponde a un consorcio real.
+---
+titulo: Reglamento de copropiedad CONS-0001
+consorcio_id: CONS-0001
+roles: administracion, consejo
+aviso: Documento ficticio, creado para el curso FDE. No corresponde a un consorcio real.
+---
 
 # Reglamento de copropiedad · CONS-0001
 

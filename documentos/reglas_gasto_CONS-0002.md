@@ -1,4 +1,9 @@
-> Documento ficticio, creado para el curso FDE. No corresponde a un consorcio real.
+---
+titulo: Reglas de gasto CONS-0002
+consorcio_id: CONS-0002
+roles: administracion, consejo
+aviso: Documento ficticio, creado para el curso FDE. No corresponde a un consorcio real.
+---
 
 # Reglas de gasto · CONS-0002
 
