@@ -1,0 +1,39 @@
+# Índice de documentos del RAG: qué es cada uno y quién puede leerlo.
+# roles: quiénes pueden leerlo. "consejo" lee solo los documentos de su propio consorcio.
+# Regla segura: un documento que no figura acá no se ingesta.
+
+[[documentos]]
+archivo = "reglamento_CONS-0001.md"
+titulo = "Reglamento de copropiedad CONS-0001"
+consorcio_id = "CONS-0001"
+roles = ["administracion", "consejo"]
+
+[[documentos]]
+archivo = "acta_047_CONS-0001.md"
+titulo = "Acta de asamblea N° 47 CONS-0001"
+consorcio_id = "CONS-0001"
+roles = ["administracion", "consejo"]
+
+[[documentos]]
+archivo = "reglas_gasto_CONS-0001.md"
+titulo = "Reglas de gasto CONS-0001"
+consorcio_id = "CONS-0001"
+roles = ["administracion", "consejo"]
+
+[[documentos]]
+archivo = "reglas_gasto_CONS-0002.md"
+titulo = "Reglas de gasto CONS-0002"
+consorcio_id = "CONS-0002"
+roles = ["administracion", "consejo"]
+
+[[documentos]]
+archivo = "contrato_ascensores_CONS-0001.md"
+titulo = "Contrato de abono de ascensores CONS-0001"
+consorcio_id = "CONS-0001"
+roles = ["administracion", "consejo"]
+
+[[documentos]]
+archivo = "ficha_encargado_CONS-0001.md"
+titulo = "Ficha del encargado CONS-0001"
+consorcio_id = "CONS-0001"
+roles = ["administracion"]
