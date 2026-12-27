@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# chroma DB - Files
+chroma_db/
+
+# MAC os
+.DS_Store

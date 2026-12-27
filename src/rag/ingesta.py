@@ -1,8 +1,14 @@
-"""Ingesta, paso 1: leer los documentos del caso y separarlos en secciones."""
+import hashlib
 from enum import Enum
 from pathlib import Path
 
+import chromadb
 from pydantic import BaseModel, ConfigDict, Field
+
+from rag.config import CONFIG_RAG, RAIZ
+from rag.embeddings import embeber_documentos
+
+RUTA_CHROMA = RAIZ / CONFIG_RAG["carpeta_chroma"]
 
 
 class Rol(str, Enum):
@@ -143,3 +149,47 @@ def armar_fragmentos(doc: Documento, tamano: int, solapamiento: int) -> list[Fra
                 texto=f"{doc.titulo} · {seccion}\n{pieza}",  # contexto adelante (Contextual Retrieval)
             ))
     return fragmentos
+
+
+# ---------- Paso 3: guardar en ChromaDB ----------
+
+def armar_metadatos(fragmento: Fragmento) -> dict:
+    """Metadatos que se guardan con cada fragmento. Hay un booleano por rol para poder filtrar."""
+    metadatos = {
+        "documento": fragmento.documento,
+        "seccion": fragmento.seccion,
+        "consorcio_id": fragmento.consorcio_id,
+        "hash": hashlib.sha256(fragmento.texto.encode()).hexdigest()[:16],  # para saber si cambió
+    }
+    for rol in Rol:
+        metadatos[f"rol_{rol.value}"] = rol in fragmento.roles
+    return metadatos
+
+
+def ingestar(carpeta: Path, nombre: str, embeber=embeber_documentos, ruta: Path = RUTA_CHROMA):
+    """Lee la carpeta, fragmenta, calcula los vectores y guarda todo. Devuelve la colección."""
+    medidas = CONFIG_RAG["fragmentado"][nombre]
+    fragmentos = []
+    for doc in leer_carpeta(carpeta):
+        fragmentos.extend(armar_fragmentos(doc, medidas["tamano"], medidas["solapamiento"]))
+
+    # Primero los vectores: si Gemini falla, la colección anterior queda intacta.
+    textos = [fragmento.texto for fragmento in fragmentos]
+    vectores = embeber(textos)
+
+    # Se borra y se crea de nuevo, para no mezclar fragmentos viejos con nuevos.
+    cliente = chromadb.PersistentClient(path=str(ruta))
+    if nombre in [coleccion.name for coleccion in cliente.list_collections()]:
+        cliente.delete_collection(nombre)
+    coleccion = cliente.create_collection(
+        nombre,
+        embedding_function=None,                      # los vectores los calcula Gemini, no Chroma
+        configuration={"hnsw": {"space": "cosine"}},  # compara por similitud de coseno
+    )
+    coleccion.add(
+        ids=[fragmento.id for fragmento in fragmentos],
+        documents=textos,
+        embeddings=vectores,
+        metadatas=[armar_metadatos(fragmento) for fragmento in fragmentos],
+    )
+    return coleccion

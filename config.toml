@@ -16,6 +16,7 @@ meta_deteccion = 0.95
 
 [rag]
 carpeta_documentos = "documentos"
+carpeta_chroma = "chroma_db"
 
 # Las dos configuraciones de fragmentado que compara la PE3 (en caracteres).
 [rag.fragmentado.chicos]
@@ -25,3 +26,7 @@ solapamiento = 0
 [rag.fragmentado.medianos]
 tamano = 600
 solapamiento = 60   # 10%
+
+[rag.embeddings]
+modelo = "gemini-embedding-2"
+dimensiones = 768
