@@ -68,3 +68,78 @@ def dividir_secciones(texto: str) -> list[tuple[str, str]]:
         titulo, _, contenido = bloque.partition("\n")
         secciones.append((titulo.strip(), contenido.strip()))
     return secciones
+
+# ---------- Paso 2: fragmentos (Recursive Character Chunking) ----------
+
+# De mayor a menor: párrafo, línea, oración, palabra.
+SEPARADORES = ["\n\n", "\n", ". ", " "]
+
+
+class Fragmento(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    documento: str
+    seccion: str
+    consorcio_id: str
+    roles: list[Rol] = Field(min_length=1)
+    texto: str = Field(min_length=1)
+
+
+def cortar(texto: str, tamano: int, separadores: list[str]) -> list[str]:
+    """Corta con el primer separador; si una parte sigue siendo larga, prueba con el siguiente."""
+    if len(texto) <= tamano:
+        return [texto]
+    if not separadores:  # no quedan separadores: corte fijo, como último recurso
+        return [texto[i:i + tamano] for i in range(0, len(texto), tamano)]
+
+    separador = separadores[0]
+    partes = texto.split(separador)
+    partes = [parte + separador for parte in partes[:-1]] + [partes[-1]]  # no perder el separador
+
+    piezas = []
+    actual = ""
+    for parte in partes:
+        if len(actual + parte) <= tamano:
+            actual = actual + parte       # todavía entra: se suma
+            continue
+        if actual:
+            piezas.append(actual)         # no entra: se cierra la pieza
+        actual = ""
+        if len(parte) <= tamano:
+            actual = parte
+        else:
+            piezas.extend(cortar(parte, tamano, separadores[1:]))  # acá está lo recursivo
+    if actual:
+        piezas.append(actual)
+    return piezas
+
+
+def fragmentar(texto: str, tamano: int, solapamiento: int) -> list[str]:
+    """Corta el texto y repite al inicio de cada pieza el final de la anterior."""
+    piezas = [pieza.strip() for pieza in cortar(texto, tamano, SEPARADORES) if pieza.strip()]
+    if solapamiento == 0:
+        return piezas
+    resultado = piezas[:1]
+    for anterior, pieza in zip(piezas, piezas[1:]):
+        cola = anterior[-solapamiento:]
+        if len(anterior) > solapamiento and " " in cola:
+            cola = cola.split(" ", 1)[1]  # descarta la palabra que quedó cortada
+        resultado.append(cola + " " + pieza)
+    return resultado
+
+
+def armar_fragmentos(doc: Documento, tamano: int, solapamiento: int) -> list[Fragmento]:
+    """Pasa un documento a fragmentos. Cada uno hereda el consorcio y los roles del documento."""
+    fragmentos = []
+    for seccion, contenido in dividir_secciones(doc.texto):
+        for pieza in fragmentar(contenido, tamano, solapamiento):
+            fragmentos.append(Fragmento(
+                id=f"{doc.id}#{len(fragmentos)}",
+                documento=doc.id,
+                seccion=seccion,
+                consorcio_id=doc.consorcio_id,
+                roles=doc.roles,
+                texto=f"{doc.titulo} · {seccion}\n{pieza}",  # contexto adelante (Contextual Retrieval)
+            ))
+    return fragmentos

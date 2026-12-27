@@ -13,3 +13,15 @@ precio_salida = 2.50
 [kpi]
 # KPI técnico de la PE1: tasa de detección (recall) de observaciones. Meta: al menos 95%.
 meta_deteccion = 0.95
+
+[rag]
+carpeta_documentos = "documentos"
+
+# Las dos configuraciones de fragmentado que compara la PE3 (en caracteres).
+[rag.fragmentado.chicos]
+tamano = 250
+solapamiento = 0
+
+[rag.fragmentado.medianos]
+tamano = 600
+solapamiento = 60   # 10%
