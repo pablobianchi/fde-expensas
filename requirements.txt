@@ -128,6 +128,7 @@ numpy==2.5.5
     # via
     #   chromadb
     #   onnxruntime
+    #   rank-bm25
 oauthlib==4.0.1
     # via
     #   kubernetes
@@ -214,6 +215,8 @@ pyyaml==6.0.5
     #   huggingface-hub
     #   kubernetes
     #   uvicorn
+rank-bm25==0.2.2
+    # via fde-expensas
 referencing==0.37.0
     # via
     #   jsonschema

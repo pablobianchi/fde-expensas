@@ -30,3 +30,20 @@ solapamiento = 60   # 10%
 [rag.embeddings]
 modelo = "gemini-embedding-2"
 dimensiones = 768
+
+[rag.busqueda]
+coleccion = "medianos"   # provisoria: se define con la medición de las 10 preguntas
+k = 4                    # fragmentos que se devuelven
+rrf_k = 60               # constante de Reciprocal Rank Fusion
+
+# Usuarios de prueba. El Consejo siempre pertenece a un consorcio.
+[rag.usuarios.administrador]
+rol = "administracion"
+
+[rag.usuarios.consejo_0001]
+rol = "consejo"
+consorcio_id = "CONS-0001"
+
+[rag.usuarios.consejo_0002]
+rol = "consejo"
+consorcio_id = "CONS-0002"
