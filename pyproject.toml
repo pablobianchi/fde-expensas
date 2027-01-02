@@ -1,10 +1,10 @@
 [project]
 name = "fde-expensas"
 version = "0.1.0"
-description = "Add your description here"
+description = "Revisión de gastos de consorcios: motor LLM y RAG con permisos"
 readme = "README.md"
 authors = [
-    { name = "Pablo Bianchi", email = "pablo.bianchi@diggo.agency" }
+    { name = "Pablo Bianchi", email = "pablo.nicolas.bianchi@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
