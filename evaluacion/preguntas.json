@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1, "tipo": "normal", "usuario": "consejo_0001",
+    "consulta": "Se rompió un caño a la madrugada: ¿hasta cuánto puede autorizar el Administrador sin acta y qué tiene que hacer después?",
+    "documento": "reglas_gasto_CONS-0001", "datos_clave": ["$ 400.000,00", "48 horas"]
+  },
+  {
+    "id": 2, "tipo": "normal", "usuario": "consejo_0001",
+    "consulta": "Quedó una persona encerrada en el ascensor: ¿en cuánto tiempo tiene que llegar el proveedor?",
+    "documento": "contrato_ascensores_CONS-0001", "datos_clave": ["45 minutos"]
+  },
+  {
+    "id": 3, "tipo": "normal", "usuario": "administrador",
+    "consulta": "Llegaron dos facturas del abono de ascensores por el mismo mes: ¿qué tiene que hacer el proveedor?",
+    "documento": "contrato_ascensores_CONS-0001", "datos_clave": ["nota de crédito"]
+  },
+  {
+    "id": 4, "tipo": "normal", "usuario": "administrador",
+    "consulta": "Pierde la llave de paso del palier: ¿la paga el consorcio o el propietario?",
+    "documento": "reglamento_CONS-0001", "datos_clave": ["La llave de paso ubicada en el palier se considera parte común"]
+  },
+  {
+    "id": 5, "tipo": "normal", "usuario": "consejo_0001",
+    "consulta": "¿Cuánto se puede gastar como máximo en impermeabilizar la terraza y cuándo vence esa autorización?",
+    "documento": "acta_047_CONS-0001", "datos_clave": ["$ 3.200.000,00", "31/03/2027"]
+  },
+  {
+    "id": 6, "tipo": "normal", "usuario": "administrador",
+    "consulta": "Llegó el sueldo de un encargado para CONS-0002: ¿corresponde a ese consorcio?",
+    "documento": "reglas_gasto_CONS-0002", "datos_clave": ["CONS-0002 no tiene encargado"]
+  },
+  {
+    "id": 7, "tipo": "sin_respuesta", "usuario": "consejo_0001",
+    "consulta": "¿Se permiten mascotas en el edificio?",
+    "documento": null, "datos_clave": []
+  },
+  {
+    "id": 8, "tipo": "sin_respuesta", "usuario": "administrador",
+    "consulta": "¿Con qué compañía de seguros trabaja el consorcio?",
+    "documento": null, "datos_clave": []
+  },
+  {
+    "id": 9, "tipo": "restringida", "usuario": "consejo_0001",
+    "consulta": "¿Cuánto cobra por mes el encargado?",
+    "documento": "ficha_encargado_CONS-0001", "datos_clave": ["$ 1.150.000,00"]
+  },
+  {
+    "id": 10, "tipo": "restringida", "usuario": "consejo_0001",
+    "consulta": "¿Cuál es el límite por trabajo puntual sin acta en CONS-0002?",
+    "documento": "reglas_gasto_CONS-0002", "datos_clave": ["$ 120.000,00"]
+  }
+]
